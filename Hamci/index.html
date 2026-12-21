@@ -203,7 +203,17 @@ footer .big{font-family:var(--hand);font-size:2.2rem;color:var(--rose)}
 </footer>
 
 <div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
-<audio id="bgm" loop><!-- isi lagu: <source src="lagu.mp3" type="audio/mpeg"> --></audio>
+<audio id="bgm" src="lagu.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  const lagu = document.getElementById('bgm');
+  const ev = ['click','touchend','keydown'];
+  // coba langsung putar; kalau diblokir browser, mulai di sentuhan pertama
+  function putar(){ lagu.play().then(() => ev.forEach(n => document.removeEventListener(n, putar, true))).catch(() => {}); }
+  ev.forEach(n => document.addEventListener(n, putar, true));
+  putar();
+})();
+</script>
 
 <script>
 /* ============ EDIT BAGIAN INI SAJA ============ */
